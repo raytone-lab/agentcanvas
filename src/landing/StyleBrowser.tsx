@@ -6,6 +6,14 @@ import type { LandingCopy, LandingStyleKey } from "./copy";
 import styleShots from "./styleShots.json";
 
 type StyleShot = (typeof styleShots)[number];
+const hostedShots: StyleShot[] = styleShots.map((shot) => ({
+  ...shot,
+  cover: `${import.meta.env.BASE_URL}${shot.cover.replace(/^\//, "")}`,
+  palettes: shot.palettes.map((palette) => ({
+    ...palette,
+    src: `${import.meta.env.BASE_URL}${palette.src.replace(/^\//, "")}`,
+  })),
+}));
 
 /** How long each style holds the stage before the next one comes up, in ms. */
 const DWELL = 3200;
@@ -28,7 +36,7 @@ const DWELL = 3200;
  * 石拓 turns the whole screen to slate, not just the picture.
  */
 export function StyleBrowser({ copy }: { copy: LandingCopy["stage"] }) {
-  const shots = styleShots as StyleShot[];
+  const shots = hostedShots;
   const [index, setIndex] = useState(0);
   const [palettes, setPalettes] = useState<Record<string, number>>({});
   const [playing, setPlaying] = useState(true);

@@ -225,7 +225,7 @@ function gameArtIcon({ src }: { src: string }): LucideIcon {
     ...rest
   }: { size?: number | string; className?: string; [key: string]: unknown }) =>
     createElement("img", {
-      src,
+      src: `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`,
       alt: "",
       "aria-hidden": true,
       draggable: false,

@@ -448,7 +448,7 @@ export function rowMarkOptionForStyle(stylePreset: string): string {
 function portraitIcon({ src }: { src: string }): LucideIcon {
   const Portrait = ({ size = 32, className }: { size?: number | string; className?: string }) =>
     createElement("img", {
-      src,
+      src: `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}`,
       alt: "",
       "aria-hidden": true,
       width: size,

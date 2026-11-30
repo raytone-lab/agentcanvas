@@ -30,7 +30,7 @@
  */
 
 /** ~40s pass over all 11 rail modules, in English. */
-export const heroVideoSrc = "/landing/editor-tour.mp4";
+export const heroVideoSrc = `${import.meta.env.BASE_URL}landing/editor-tour.mp4`;
 
 /**
  * The hero video's poster, and its fallback when the video errors or motion is reduced.
@@ -40,7 +40,7 @@ export const heroVideoSrc = "/landing/editor-tour.mp4";
  * in another. Taken at 20s, where the transcript is settled — earlier frames catch the
  * typewriter mid-word, which reads as a truncation bug on a still.
  */
-export const heroVideoPosterSrc = "/landing/editor-tour-poster.png";
+export const heroVideoPosterSrc = `${import.meta.env.BASE_URL}landing/editor-tour-poster.png`;
 
 /**
  * The light-theme still, and the near side of the theme wipe.
@@ -49,7 +49,7 @@ export const heroVideoPosterSrc = "/landing/editor-tour-poster.png";
  * called `heroPosterSrc`; once the hero got a poster cut from its own video, that name pointed
  * at something it no longer did.
  */
-export const lightShotSrc = "/landing/editor.png";
+export const lightShotSrc = `${import.meta.env.BASE_URL}landing/editor.png`;
 
 /** The same editor state on a dark theme preset — the far side of the theme wipe. */
-export const darkShotSrc = "/landing/editor-dark.png";
+export const darkShotSrc = `${import.meta.env.BASE_URL}landing/editor-dark.png`;

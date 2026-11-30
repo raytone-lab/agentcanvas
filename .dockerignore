@@ -1,0 +1,15 @@
+.git
+node_modules
+**/node_modules
+dist
+coverage
+out
+.env*
+*.log
+
+# The vendored SDK's checked-in distributions are required at build time and
+# are also copied into projects exported by the editor.
+!vendor/**/dist/
+!vendor/**/dist/**
+!src/export/templates/vendor/**/dist/
+!src/export/templates/vendor/**/dist/**

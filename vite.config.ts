@@ -4,6 +4,9 @@ import react from "@vitejs/plugin-react";
 import { piRuntimePlugin, sameOriginRequestAllowed } from "./src/pi/piVitePlugin.ts";
 
 export default defineConfig({
+  // Independent deployments can serve the same app at different URL prefixes.
+  // Vite requires an absolute path with leading and trailing slashes.
+  base: process.env.VITE_BASE_PATH || "/",
   plugins: [react(), agentCanvasProviderProxy(), piRuntimePlugin()],
   test: {
     css: true,
@@ -18,8 +21,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       // Two HTML entries, not a client-side router: the marketing page must not ship
-      // the editor's bundle, and `index.html` staying at the origin root keeps
-      // `loadScaffoldAssets()`'s absolute `fetch("/style-*.png")` working.
+      // the editor's bundle. Public assets follow the configured base path.
       input: {
         main: "index.html",
         editor: "editor.html",

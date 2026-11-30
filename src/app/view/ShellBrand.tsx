@@ -87,7 +87,7 @@ export function ShellBrand({
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <img className="brand-logo" src="/brand-mark.png" alt={copy.shell.brand.title} />
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-mark.png`} alt={copy.shell.brand.title} />
           <ChevronDown size={14} aria-hidden="true" />
         </button>
         {/* Held mounted for its exit (`useMenuPresence`), so it closes with the

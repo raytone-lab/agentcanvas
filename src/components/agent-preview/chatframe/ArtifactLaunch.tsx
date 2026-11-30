@@ -15,7 +15,7 @@ import {
 } from "../ImageGeneration";
 import type { OutputPanelOpenRequest } from "../OutputFrame";
 
-const GENERATED_IMAGE_PREVIEW_SRC = "/output-previews/product-projector.png";
+const GENERATED_IMAGE_PREVIEW_SRC = `${import.meta.env.BASE_URL}output-previews/product-projector.png`;
 
 type ArtifactMediaKind = "image" | "audio" | "video";
 

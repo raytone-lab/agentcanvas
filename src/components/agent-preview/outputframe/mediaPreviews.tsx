@@ -10,7 +10,7 @@ import {
 import type { OutputPanelItem } from "./panelItem";
 
 // Demo asset shown once the load→present interaction finishes in the canvas.
-const DEMO_MEDIA_IMAGE = "/output-previews/product-projector.png";
+const DEMO_MEDIA_IMAGE = `${import.meta.env.BASE_URL}output-previews/product-projector.png`;
 
 export function ImageOutputPreview({ item }: { item: OutputPanelItem }) {
   const isGeneratedImage = isGeneratedMediaItem(item, "image");
@@ -90,9 +90,9 @@ function mediaStyleFromItem(item: OutputPanelItem, kind: "image" | "audio" | "vi
 }
 
 const outputPreviewImages = [
-  { src: "/output-previews/product-projector.png", alt: "Product projector preview" },
-  { src: "/output-previews/aurora.png", alt: "Aurora preview" },
-  { src: "/output-previews/lens.png", alt: "Lens preview" },
+  { src: `${import.meta.env.BASE_URL}output-previews/product-projector.png`, alt: "Product projector preview" },
+  { src: `${import.meta.env.BASE_URL}output-previews/aurora.png`, alt: "Aurora preview" },
+  { src: `${import.meta.env.BASE_URL}output-previews/lens.png`, alt: "Lens preview" },
 ];
 
 function outputPreviewImage(item: OutputPanelItem) {

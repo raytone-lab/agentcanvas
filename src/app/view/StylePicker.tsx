@@ -122,7 +122,7 @@ export function StyleChip({
           aria-hidden="true"
           style={
             styleCardOptions.some((style) => style.id === current.id)
-              ? { backgroundImage: `url("/style-card/${current.id}.png")` }
+              ? { backgroundImage: `url("${import.meta.env.BASE_URL}style-card/${current.id}.png")` }
               : undefined
           }
         />
@@ -208,7 +208,7 @@ export function StyleRailThumbs({
             <span
               className="style-rail-thumb"
               aria-hidden="true"
-              style={{ backgroundImage: `url("/style-card/${style.id}.png")` }}
+              style={{ backgroundImage: `url("${import.meta.env.BASE_URL}style-card/${style.id}.png")` }}
             />
             <span className="style-rail-name">{label}</span>
           </button>
@@ -314,13 +314,13 @@ export function StyleCards({
             <div
               className="style-card-art"
               aria-hidden="true"
-              style={{ backgroundImage: `url("/style-card/${style.id}.png")` }}
+              style={{ backgroundImage: `url("${import.meta.env.BASE_URL}style-card/${style.id}.png")` }}
             />
             <div className="style-card-head">
               <div
                 className="style-card-thumb"
                 aria-hidden="true"
-                style={{ backgroundImage: `url("/style-card/${style.id}.png")` }}
+                style={{ backgroundImage: `url("${import.meta.env.BASE_URL}style-card/${style.id}.png")` }}
               />
               <span className="style-card-name">{style.label[locale]}</span>
               {worn ? <span className="style-card-worn">{c.inUse}</span> : null}

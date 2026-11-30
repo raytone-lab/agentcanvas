@@ -386,7 +386,7 @@ export function NewChatIcon({ size }: { size: number }) {
     return (
       <img
         className="game-art-icon"
-        src="/game/icons/chat-new.png"
+        src={`${import.meta.env.BASE_URL}game/icons/chat-new.png`}
         alt=""
         width={size}
         height={size}

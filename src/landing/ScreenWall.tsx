@@ -25,7 +25,10 @@ type Shot = { src: string; alt: string };
 
 function wallColumns(): Shot[][] {
   const shots: Shot[] = styleShots.flatMap((style) =>
-    style.palettes.map((palette) => ({ src: palette.src, alt: `${style.name} · ${palette.name}` })),
+    style.palettes.map((palette) => ({
+      src: `${import.meta.env.BASE_URL}${palette.src.replace(/^\//, "")}`,
+      alt: `${style.name} · ${palette.name}`,
+    })),
   );
   // Deal round-robin with an offset per column, so neighbouring columns never start on the
   // same style and each column still cycles through all six.

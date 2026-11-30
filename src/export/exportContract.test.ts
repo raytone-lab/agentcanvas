@@ -253,14 +253,14 @@ describe("export contract: packed assets", () => {
   it("packs every absolute asset the exported source references", () => {
     const packed = new Set<string>(SCAFFOLD_PUBLIC_ASSETS);
 
-    // `url("/foo.png")` in CSS and `src: "/foo.png"` / `src="/foo.png"` in TSX. Both are
-    // root-absolute, so they resolve against the exported public/ directory.
-    const assetPattern = /url\("\/([^")]+)"\)|src[:=]\s*"\/([^"]+)"/g;
+    // Exported Vite projects may reference public assets as root-absolute paths
+    // or with Vite's BASE_URL so the same source works under a subpath.
+    const assetPattern = /url\("\/([^")]+)"\)|src[:=]\s*"\/([^"]+)"|\$\{import\.meta\.env\.BASE_URL\}([\w./-]+\.[\w]+)/g;
     const offenders = new Map<string, string[]>();
 
     for (const [file, content] of sourceFiles) {
       for (const match of content.matchAll(assetPattern)) {
-        const ref = match[1] ?? match[2];
+        const ref = match[1] ?? match[2] ?? match[3];
         // "/src/..." is a module path (index.html entry), not a public asset.
         if (!ref || ref.startsWith("src/")) continue;
         if (packed.has(ref)) continue;
@@ -292,10 +292,10 @@ describe("export contract: packed assets", () => {
 
   it("does not pack assets nothing references", () => {
     const referenced = new Set<string>();
-    const assetPattern = /url\("\/([^")]+)"\)|src[:=]\s*"\/([^"]+)"/g;
+    const assetPattern = /url\("\/([^")]+)"\)|src[:=]\s*"\/([^"]+)"|\$\{import\.meta\.env\.BASE_URL\}([\w./-]+\.[\w]+)/g;
     for (const [, content] of sourceFiles) {
       for (const match of content.matchAll(assetPattern)) {
-        const ref = match[1] ?? match[2];
+        const ref = match[1] ?? match[2] ?? match[3];
         if (ref) referenced.add(ref);
       }
     }

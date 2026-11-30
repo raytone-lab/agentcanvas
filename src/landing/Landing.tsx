@@ -277,8 +277,8 @@ export function Landing() {
 
       <header className="lp-header" data-scrolled={scrolled} data-tone={headerTone}>
         <div className="lp-shell lp-header-inner">
-          <a className="lp-brand" href="/">
-            <img className="lp-brand-mark" src="/agent-canvas-mark.svg" alt="" aria-hidden="true" />
+          <a className="lp-brand" href={import.meta.env.BASE_URL}>
+            <img className="lp-brand-mark" src={`${import.meta.env.BASE_URL}agent-canvas-mark.svg`} alt="" aria-hidden="true" />
             <span className="lp-brand-name">Agent Canvas</span>
           </a>
           <nav className="lp-sections" aria-label="Sections">

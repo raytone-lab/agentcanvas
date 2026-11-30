@@ -23,7 +23,7 @@ const PART_ICON: Record<LandingPartKey, LucideIcon> = {
 };
 
 /** The still every part is pointed out on. */
-const SCREEN = "/landing/styles/native-soft-glass.webp";
+const SCREEN = `${import.meta.env.BASE_URL}landing/styles/native-soft-glass.webp`;
 
 /**
  * Where each part sits on that still, as a percentage of the frame (left, top, width,

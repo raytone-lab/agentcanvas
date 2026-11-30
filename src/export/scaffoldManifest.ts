@@ -293,7 +293,7 @@ export async function loadScaffoldAssets(): Promise<ScaffoldAssetMap> {
         assets[exportPath] = nodeReadFile(exportPath);
         continue;
       }
-      const response = await fetch(`/${name}`);
+      const response = await fetch(`${import.meta.env.BASE_URL}${name}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       assets[exportPath] = new Uint8Array(await response.arrayBuffer());
     } catch (error) {

@@ -471,7 +471,7 @@ function HourglassIndicator({ active }: { active: boolean }) {
 function QuestCogIndicator({ active }: { active: boolean }) {
   return (
     <span className="reasoning-quest-cog" data-active={active ? "true" : undefined} aria-hidden="true">
-      <img src="/game/icons/cog.png" alt="" draggable={false} />
+      <img src={`${import.meta.env.BASE_URL}game/icons/cog.png`} alt="" draggable={false} />
     </span>
   );
 }
